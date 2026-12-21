@@ -9,7 +9,7 @@ This file provides essential project information and development standards for c
 - **Documentation**: https://{{ project_name }}.readthedocs.io
 - **License**: MIT
 - **Python Version**: {{ py_min_version }}+
-- **Main Dependencies**: No runtime dependencies by default. Development and documentation dependencies are defined in `pyproject.toml` (dev: Ruff, pyrefly, pytest, pytest-cov, pre-commit, nox; docs: Sphinx, myst-parser, furo, sphinx-autodoc2)
+- **Main Dependencies**: No runtime dependencies by default. Development and documentation dependencies are defined in `pyproject.toml` (dev: Ruff, ty, pytest, pytest-cov, pre-commit, nox; docs: Sphinx, myst-parser, furo, sphinx-autodoc2)
 
 ## Architecture Overview
 
@@ -46,7 +46,7 @@ The project follows a standard layout:
 
 #### Type Hints
 - **Required**: All public functions, classes, and methods must have type hints
-- **Tool**: pyrefly for static type checking
+- **Tool**: ty for static type checking
 - **Command**: `uv run nox -s types`
 
 #### Documentation
@@ -87,7 +87,7 @@ unit or integration tests for verifying core functionality.
 ### Pre-commit Hooks and CI
 
 #### Pre-commit Hooks
-- **Enabled**: Ruff linting/formatting, pyrefly type checking, yaml validation
+- **Enabled**: Ruff linting/formatting, ty type checking, yaml validation
 - **Spell checking**: cspell for Markdown files only
 - **Security**: gitleaks for credential scanning; zizmor and actionlint for GitHub Actions workflows
 - **Diff coverage** (pre-push): `uv run nox -s diff-coverage` fails if changed lines are under 90% covered (skipped in CI, where Codecov enforces the same patch target)
