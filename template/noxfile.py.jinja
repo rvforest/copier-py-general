@@ -125,7 +125,7 @@ def diff_coverage(session: nox.Session) -> None:
     ``origin/main`` by default, or ``DIFF_COVER_COMPARE_BRANCH``. Posargs
     are forwarded to pytest.
     """
-    if os.environ.get("CI"):
+    if os.environ.get("CI", ""):
         session.skip("Codecov enforces the patch target in CI")
     _run_install(session)
     compare_branch = os.environ.get("DIFF_COVER_COMPARE_BRANCH", "origin/main")
